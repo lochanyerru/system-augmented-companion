@@ -7,7 +7,9 @@ the task board, so append rather than renumber.
 
 ## D-001 — Electron + TypeScript + React, built with electron-vite and Bun
 
-**Status:** accepted (M2)
+**Status:** accepted (M2) — **REOPENED FOR REVIEW** under SAC v0.1 (Phase 0, D-011). Not reversed:
+this decision stands until a later, approved phase replaces it in writing. The text
+below is unchanged.
 
 **Context.** The handover left the stack open. The machine has Node 26.5.1 and
 Bun 1.4.2 but **no .NET SDK**, so a WPF/WinUI assistant could not be built or
@@ -53,7 +55,9 @@ nothing is published. Credentials are never involved.
 
 ## D-004 — No LLM in v1; the planner seam is explicit and null
 
-**Status:** accepted (M1)
+**Status:** accepted (M1) — **REOPENED FOR REVIEW** under SAC v0.1 (Phase 0, D-011). Not reversed:
+this decision stands until a later, approved phase replaces it in writing. The text
+below is unchanged.
 
 **Context.** The handover describes plain-English explanations. A language model
 would help with arbitrary questions, but it also introduces cost, latency, a
@@ -153,7 +157,9 @@ numbers, and a clear "unavailable" state on desktops.
 
 ## D-010 — Unpackaged development run for v1
 
-**Status:** accepted (M0)
+**Status:** accepted (M0) — **REOPENED FOR REVIEW** under SAC v0.1 (Phase 0, D-011). Not reversed:
+this decision stands until a later, approved phase replaces it in writing. The text
+below is unchanged.
 
 **Decision.** v1 runs from source (`bun run dev`, or `bun run build` +
 `electron .`). No installer, no code signing, no auto-update.
@@ -161,3 +167,51 @@ numbers, and a clear "unavailable" state on desktops.
 **Consequences.** Fast iteration and no signing certificate needed. Distribution
 is an open question for a later milestone, and the first-run experience is a
 terminal command rather than a Start-menu icon.
+
+---
+
+## D-011 — SAC v0.1 adopted as the governing brief; implementation gated
+
+**Status:** accepted (Phase 0)
+
+**Context.** A new product direction arrived as `docs/SAC-spec-v0.1.md`
+("SAC — System Augmented Companion", Master Product & Team Specification, Draft
+v0.1). It renames the product, targets PC and mobile, specifies two launch paths,
+a character element, two interaction modes, a four-agent team protocol and a
+document set. Its §14 states that the document itself does not authorise a build,
+cleanup or release: the existing application must be inventoried and assessed
+first.
+
+**Decision.** SAC v0.1 is the governing product brief from Phase 0 onward, and no
+implementation, cleanup, refactor or rename may start until the Product Owner
+approves a later phase in writing. Phase 0 itself was limited to assessment,
+governance alignment and gated hosting preparation.
+
+**Consequences.** The existing code is now assessed against a brief it was not
+written for; the gap is recorded in `docs/INVENTORY.md` §6 rather than acted on.
+`package.json` still says `windows-assistant` (D-005), which is now a known,
+deliberately deferred divergence rather than an oversight.
+
+---
+
+## D-012 — Private GitHub repository, released through two explicit gates
+
+**Status:** accepted (Phase 0) — partially supersedes D-003
+
+**Context.** D-003 kept the repository local with no remote and no push, because
+publishing is a separate explicit decision. The Product Owner has since approved a
+**private** GitHub repository during development, subject to two approval gates.
+
+**Decision.** Authentication uses the official GitHub device flow, completed by
+the Product Owner; no password or token is requested, displayed or stored by any
+agent. Before any upload, the entire history reachable from `main` is scanned and
+reported, with redaction and stated limits. Repository creation waits for Gate 1;
+the initial push waits for Gate 2. The repository stays private, with no
+collaborators, no Actions, no deployments, no force-push, no rebase and no history
+rewriting. D-003's "no deployment" and "no credentials in the repo" provisions are
+unchanged.
+
+**Consequences.** The source gains an off-machine backup and a review surface,
+which D-003 deliberately withheld. The residual risk is that commit metadata — the
+author email — becomes visible to anyone with repository access. That is recorded
+in `docs/PHASE0-SECURITY.md` rather than silently removed by rewriting history.

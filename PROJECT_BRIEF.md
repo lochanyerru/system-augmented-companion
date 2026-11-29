@@ -1,7 +1,9 @@
 # Project Brief
 
-**Status:** Milestone 1–2b implemented (system awareness, desktop shell, safety
-layer). Milestone 3 not started.
+**Status:** product direction revised to **SAC v0.1** (`docs/SAC-spec-v0.1.md`);
+implementation gated (D-011). M1–M2b exist as a Windows-only prototype; M3 and later
+are not authorised. Phase 0 evidence lives in `docs/INVENTORY.md`,
+`docs/PHASE0-VERIFICATION.md`, `docs/PHASE0-ASSESSMENTS.md` and `docs/PHASE0-SECURITY.md`.
 **Product Owner:** the user. **Team Lead / implementer:** Freebuff.
 **Product name:** not chosen (D-005). `Windows Assistant` is a placeholder.
 

@@ -13,12 +13,16 @@ deployed.
 
 ## Read in this order
 
-1. `PROJECT_BRIEF.md` — vision, scope, verified environment facts.
-2. `ARCHITECTURE.md` — layers, trust boundary, module map.
-3. `docs/DESIGN-safety.md` — the permission model. Do not change semantics here
+1. `docs/SAC-spec-v0.1.md` — **the governing product brief (SAC v0.1).**
+   Everything below describes the code that exists today, which predates SAC and is
+   not yet reconciled with it.
+2. `PROJECT_BRIEF.md` — vision, scope, verified environment facts.
+3. `ARCHITECTURE.md` — layers, trust boundary, module map.
+4. `docs/DESIGN-safety.md` — the permission model. Do not change semantics here
    without a decision record.
-4. `TASK_BOARD.md` — what is being worked on right now.
-5. `DECISION_LOG.md` — decisions already taken. Do not silently reverse one.
+5. `TASK_BOARD.md` — what is being worked on right now.
+6. `DECISION_LOG.md` — decisions already taken. Do not silently reverse one.
+7. `docs/INVENTORY.md` — what the code actually is, as assessed in Phase 0.
 
 ## Non-negotiable rules
 
@@ -29,6 +33,9 @@ deployed.
 - **Do not bypass the safety layer.** Any new capability must be an
   `ActionSpec` executed through `Executor`. No module calls `runPowerShell`
   from a planner or from the renderer.
+- **No build, cleanup, refactor or rename without written Product Owner approval
+  for the phase.** SAC §14: the specification does not authorise work. Assessment
+  is not authorisation, and an open question is not a task.
 - **No secrets, tokens or personal data** in the repo, in logs, or in chat.
   The audit log records action ids and outcomes only.
 - **No new dependency** without a decision record; the app deliberately has a

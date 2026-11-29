@@ -41,8 +41,36 @@ _None._
 | T-071 | Package/sign decision | — | D-010 says unpackaged for now |
 | T-072 | Default chord `Ctrl+Alt+Space` is already owned by another app on the dev machine | M2 | Windows returned `registered=false`; the UI says so and Settings can rebind |
 
+## Phase 0 — Assessment and governance alignment (documentation only)
+
+| Id | Task | State | Evidence |
+|---|---|---|---|
+| P0-01 | Baseline Git state recorded before and after verification | Done | `docs/PHASE0-VERIFICATION.md` |
+| P0-02 | Typecheck, unit tests and production build with quoted exit codes | Done | 0 / 29 pass / 0 |
+| P0-03 | Inventory of the existing application, three-way evidence labels | Done | `docs/INVENTORY.md` |
+| P0-04 | SAC v0.1 copied verbatim, identity proven by hash | Done | `sha256` match, `cmp` identical |
+| P0-05 | Freebuff review pass A and pass B | Done, labelled as Freebuff's own | `docs/PHASE0-ASSESSMENTS.md` §5–6 |
+| P0-06 | ChatGPT / Claude / Antigravity assessments | **Open — awaiting real external output** | §2–4 marked PENDING |
+| P0-07 | Security preflight over the whole history reachable from `main` | Done | `docs/PHASE0-SECURITY.md` |
+| P0-08 | GitHub device auth and repository-name availability | Recorded in the Phase 0 report | `gh auth status` |
+| P0-09 | Create the private repository | **Blocked at Gate 1** | not created |
+| P0-10 | Initial push | **Blocked at Gate 2** | nothing pushed |
+
+T-040–T-043 remain **Blocked**: Phase 0 recorded no authorisation for them and did
+not dequeue them.
+
 ## Open questions for the Product Owner
 
-1. Which system actions may release 1 perform? (T-040)
+These are **questions, not authorisation.** Each still needs a decision record and
+written phase approval before any code moves.
+
+1. Which system actions may release 1 perform? (T-040) — open and gating.
 2. Model provider and monthly budget, when the Planner gains a model.
-3. Repository hosting, when a remote is wanted.
+3. Repository hosting — answered by D-012: a private GitHub repository, released
+   through Gate 1 and Gate 2, private only.
+4. Which desktop targets, in what order? (SAC §18)
+5. Which mobile platform first? (SAC §18)
+6. AI provider strategy: bundled, BYOK or local model? (SAC §18)
+7. Local-only data, or synchronised across devices? (SAC §18)
+8. First-run experience: which launch path, panel behaviour, character naming?
+   (SAC §18)

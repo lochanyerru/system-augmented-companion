@@ -50,7 +50,7 @@ _None._
 | P0-03 | Inventory of the existing application, three-way evidence labels | Done | `docs/INVENTORY.md` |
 | P0-04 | SAC v0.1 copied verbatim, identity proven by hash | Done | `sha256` match, `cmp` identical |
 | P0-05 | Freebuff review pass A and pass B | Done, labelled as Freebuff's own | `docs/PHASE0-ASSESSMENTS.md` §5–6 |
-| P0-06 | ChatGPT / Claude / Antigravity assessments | **Open — awaiting real external output** | §2–4 marked PENDING |
+| P0-06 | ChatGPT / Claude / Antigravity assessments | **Partially done — ChatGPT received 2026-11-29; Claude and Antigravity still open** | §2 verbatim; §3–4 marked PENDING |
 | P0-07 | Security preflight over the whole history reachable from `main` | Done | `docs/PHASE0-SECURITY.md` |
 | P0-08 | GitHub device auth and repository-name availability | Recorded in the Phase 0 report | `gh auth status` |
 | P0-09 | Create the private repository | **Blocked at Gate 1** | not created |

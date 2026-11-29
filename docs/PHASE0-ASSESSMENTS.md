@@ -4,18 +4,21 @@ The Phase 0 brief requires four contributing assessments: Freebuff (inventory an
 coordination), ChatGPT (architecture), Claude (independent code, dependency and
 security review) and Antigravity (module mapping and feasibility).
 
-**Status of that requirement: NOT MET.** One agent produced the material below.
-The three external sections are empty on purpose. Read the next paragraph before
-treating anything here as a completed four-agent review.
+**Status of that requirement: PARTIALLY MET — one of three external assessments
+received.** Freebuff produced the inventory and two of its own review passes.
+ChatGPT's architecture assessment was contributed on 2026-11-29 and is reproduced
+verbatim in section 2. Claude and Antigravity have not contributed; their slots stay
+empty on purpose. Read the next paragraph before treating anything here as a
+completed four-agent review.
 
-## Why three sections are empty
+## Why two sections are still empty
 
 SAC v0.1 §13 forbids claiming a review happened without evidence of it. This
-agent has no channel to ChatGPT, Claude or Antigravity, so it cannot obtain their
-findings. Writing plausible text under their names would be fabrication and would
-defeat the purpose of independent review — the disagreements between independent
-reviewers are the value. The sections are therefore stubs for the Product Owner to
-paste real output into, with the date and prompt used.
+agent has no channel to Claude or Antigravity, so it cannot obtain their findings.
+Writing plausible text under their names would be fabrication and would defeat the
+purpose of independent review — the disagreements between independent reviewers are
+the value. Those two sections remain stubs for the Product Owner to paste real
+output into, with the date and prompt used.
 
 To keep the phase from producing nothing, two **separate review passes of this
 agent's own** follow. They are independent of the inventory pass, but they are
@@ -42,12 +45,168 @@ Coordination summary:
 
 ---
 
-## 2. Architecture assessment — PENDING EXTERNAL CONTRIBUTION
+## 2. Architecture assessment — ChatGPT
 
-**PENDING EXTERNAL CONTRIBUTION — not written by this agent.**
+Contributed by ChatGPT, supplied by the Product Owner on 2026-11-29 and reproduced
+below without edits. The prompt text was not supplied with the contribution, so the
+prompt cannot be recorded. Nothing in this section was written or corrected by this
+agent; formatting of the pasted document, including its own title heading, is left
+as received so later comparison against the original stays meaningful.
 
-*Slot for ChatGPT. Paste its architecture review here, with the date and the
-prompt used, so the review can be told apart from this agent's passes.*
+---
+
+# Architecture Assessment — ChatGPT
+
+**Project:** System Augmented Companion (SAC)  
+**Phase:** 0 — Existing Application Assessment  
+**Assessment type:** Independent architecture assessment  
+**Evidence basis:** SAC Master Specification v0.1, Phase 0 report supplied by Freebuff, and previously agreed product requirements.
+
+### Scope limitation
+
+This assessment is based on the supplied report and product requirements. The repository source code has not been independently inspected in this assessment. It is not a substitute for a source-level security or code review.
+
+### Findings
+
+**1. Existing architecture has reusable components**
+
+The Electron foundation, telemetry, IPC, memory, safety policy, executor, verification and audit layers are potential foundations for SAC.
+
+Recommendation: Preserve these components as candidates for reuse. Do not assume they are production-ready merely because the current tests pass.
+
+**2. The existing application does not yet implement the SAC product**
+
+The reported application lacks:
+- A functioning Chat mode and model provider.
+- The separate floating chibi character.
+- The two launch presentations.
+- The SAC dashboard experience.
+- Mobile implementation.
+- Production packaging and distribution.
+
+The existing application is therefore a technical foundation, not a completed version of SAC.
+
+**3. Approval-token architecture is a security blocker**
+
+The report identifies approval tokens being minted in the renderer.
+
+The renderer must not be trusted to issue its own execution authorization.
+
+Recommendation:
+- Move approval-token creation and validation into the trusted main process.
+- Bind each approval to a specific action and its parameters.
+- Use expiry and one-time-use protection.
+- Validate the IPC sender and the action's current policy.
+- Require explicit user confirmation through a trusted approval flow.
+- Verify the resulting device state after execution.
+
+This must be addressed before any real high-impact or device-changing action is released.
+
+**4. Cross-platform architecture needs separation**
+
+The current Windows telemetry depends on Windows-specific facilities such as CIM and PowerShell.
+
+Recommendation: Create platform-specific capability adapters behind shared interfaces. The assistant's conversation experience can be shared, but Windows, Android, iOS and other platforms must expose only the device operations they actually support.
+
+Do not finalize the mobile framework before the first mobile platform and its capabilities are decided.
+
+**5. Keyboard shortcut behaviour remains unresolved**
+
+The reported global shortcut registration failure is significant.
+
+The architecture must distinguish:
+- An operating-system launch shortcut that can start SAC when it is not running.
+- An application-registered global hotkey that requires an active background process.
+
+Choose the implementation only after testing the intended Windows behaviour. Do not introduce an always-running background service without an explicit product decision.
+
+**6. Telemetry performance needs further validation**
+
+The reported sampler timings are historical evidence, not a fresh performance benchmark.
+
+Before release, measure:
+- Cold-start latency.
+- Steady-state sampling cost.
+- UI responsiveness.
+- Resource consumption while the panel is open.
+- Behaviour when the application is hidden.
+
+Do not assume that the existing sampling cadence is suitable for the final companion experience.
+
+**7. Current test results do not establish runtime readiness**
+
+The 29 passing tests and successful bundle establish useful baseline evidence. They do not prove:
+- Window launch behaviour.
+- IPC correctness under real application execution.
+- Shortcut registration.
+- Device-action authorization.
+- Character and panel integration.
+- Cross-platform functionality.
+
+A separate runtime and integration test plan is required.
+
+**8. User data and personalization need explicit boundaries**
+
+Application history, conversation memory and device activity can reveal sensitive information.
+
+The architecture should establish user control over:
+- Which information is collected.
+- Which information is retained.
+- Where it is stored.
+- Whether it is synchronized.
+- How it is exported and deleted.
+
+### Architecture recommendation
+
+Retain the existing application as a reusable technical starting point, but do not commit to preserving its current overall structure.
+
+Before implementation, the team should produce:
+1. A revised platform-independent architecture.
+2. A desktop architecture and launch-flow design.
+3. A mobile architecture proposal.
+4. An AI provider and model integration design.
+5. A trusted action authorization design.
+6. A data and memory privacy design.
+7. A feature-by-feature reuse, modification or replacement assessment.
+
+### Conclusion
+
+The existing codebase appears to contain valuable reusable infrastructure. It is not yet the SAC product defined in v0.1.
+
+The next architectural milestone should be a complete design review, not immediate feature development.
+
+**Status:** Architecture review contributed by ChatGPT, based on the supplied evidence. No source-code changes or implementation authorization.
+
+---
+
+### 2.1 Cross-check against the Freebuff evidence
+
+Recorded so the contribution is not read in isolation. This is not a rebuttal and
+changes no finding above.
+
+**Independent agreement.** ChatGPT's item 3 describes the renderer-minted approval
+token, which is finding B-1 in section 6, reached from the same report. Its item 2
+matches the gap list in `docs/INVENTORY.md`. Its item 6 matches the timings caveat
+in `docs/PHASE0-VERIFICATION.md` and the historical labelling of 7,596 ms and
+4,117 ms. Its item 7 matches that document's "what these checks prove — and what
+they do not". Agreement reached from a document rather than the source is weaker
+evidence than agreement from independent inspection, and is recorded as such.
+
+**Recommendation beyond this phase.** ChatGPT asks for seven design documents
+before implementation. None is in Phase 0's scope, and none is authorised. They
+join T-041 (revised architecture) as Phase 1 candidates, not Phase 0 work.
+
+**One precedence note.** Item 5 and item 4 both depend on answers that do not yet
+exist: the shortcut is untested, and mobile targets are among the five open
+questions in SAC v0.1 §18. The assessment's own advice — do not finalise the mobile
+framework before the first target is chosen — is the same constraint already
+recorded, so the recommendation cannot be acted on until the Product Owner answers
+§18.
+
+**Limitation carried forward.** Because the source was not inspected, the
+assessment cannot confirm or refute findings that need code (B-2 through B-5), and
+its statement that layers are "potential foundations for reuse" is a judgement from
+the report, not a verification of them.
 
 ---
 
@@ -194,7 +353,8 @@ forbids.
 
 ## 7. Standing caveat
 
-Sections 5 and 6 are this agent's work. They do not satisfy §10 of the SAC brief
-and must not be counted toward "four agents contributed". Until ChatGPT, Claude and
-Antigravity have each produced a review pasted into sections 2–4, the four-agent
-requirement stays **open**.
+Section 2 is ChatGPT's work, supplied by the Product Owner and reproduced without
+edits. Sections 5 and 6 are this agent's own work and do not satisfy §10 of the SAC
+brief; they must not be counted toward "four agents contributed". With ChatGPT
+received, two external slots remain. Until Claude and Antigravity have each produced
+a review pasted into sections 3–4, the four-agent requirement stays **open**.

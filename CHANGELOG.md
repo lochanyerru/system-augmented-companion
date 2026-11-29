@@ -65,3 +65,22 @@ that provably refuses. It performs **no** changes to the machine.
 - No installer or signing; v1 runs from source (D-010).
 - Disk queue length, GPU load and thermal throttling are not measured, so
   "why slow" can honestly answer "nothing measured explains it".
+
+### Phase 0 — assessment and governance (documentation only)
+
+- Phase 0 assessment record: spec copied verbatim (hash-verified),
+  `docs/INVENTORY.md`, three-way evidence labels, Freebuff review passes A and B
+  and ChatGPT's architecture review as §2 of `docs/PHASE0-ASSESSMENTS.md`.
+- Governance aligned with SAC v0.1: D-011 makes the spec governing, D-012 permits
+  the private repository through Gate 1 and Gate 2, and D-001, D-004 and D-010
+  are marked reopened rather than reversed.
+- Gate 1 executed: private repository `system-augmented-companion` created, with
+  `origin` added and nothing pushed.
+- Gate 2 executed: `main` pushed as `d826fe8` — 3 commits, 59 files, remote ref
+  equal to local HEAD, repository still private, `main` the only branch (see
+  `docs/PHASE0-VERIFICATION.md` §4).
+- No source, test, dependency, lockfile or configuration change was made in
+  Phase 0; `git diff a4411e3..HEAD` touches Markdown files only, except the
+  five stub files it adds.
+- Claude and Antigravity assessments remain pending, so the four-agent
+  requirement in SAC §10 is not yet met.

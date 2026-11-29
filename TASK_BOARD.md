@@ -53,8 +53,8 @@ _None._
 | P0-06 | ChatGPT / Claude / Antigravity assessments | **Partially done — ChatGPT received 2026-11-29; Claude and Antigravity still open** | §2 verbatim; §3–4 marked PENDING |
 | P0-07 | Security preflight over the whole history reachable from `main` | Done | `docs/PHASE0-SECURITY.md` |
 | P0-08 | GitHub device auth and repository-name availability | Recorded in the Phase 0 report | `gh auth status` |
-| P0-09 | Create the private repository | **Blocked at Gate 1** | not created |
-| P0-10 | Initial push | **Blocked at Gate 2** | nothing pushed |
+| P0-09 | Create the private repository | Done — Gate 1 approved and executed 2026-11-29 | `gh repo create system-augmented-companion --private`; API reports `private:true`, `visibility:"private"`, 0 branches at creation |
+| P0-10 | Initial push | Done — Gate 2 approved and executed 2026-11-29; this recording commit awaits Gate 3 | `d826fe8` on `origin/main`; local HEAD = remote ref, 3 commits, 59 files, `git diff HEAD origin/main` empty — see `docs/PHASE0-VERIFICATION.md` §4 |
 
 T-040–T-043 remain **Blocked**: Phase 0 recorded no authorisation for them and did
 not dequeue them.

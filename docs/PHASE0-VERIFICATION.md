@@ -95,6 +95,87 @@ out/renderer/assets/index-B244WRfy.js   594.61 kB
 BUILD_EXIT=0
 ```
 
+### 4. Gate 2 — initial push to the private repository, 2026-11-29 — exit 0
+
+Run only after explicit Gate 2 approval. One command, no force, no rewrite, no
+other ref:
+
+```
+$ git push -u origin main
+To https://github.com/lochanyerru/system-augmented-companion.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+PUSH_EXIT=0
+```
+
+Verification immediately after the push:
+
+```
+$ git rev-parse HEAD
+d826fe84f5484111d2c2e5bc4c310b0e0fd5900b
+
+$ git ls-remote origin refs/heads/main
+d826fe84f5484111d2c2e5bc4c310b0e0fd5900b	refs/heads/main
+
+$ git ls-remote origin
+d826fe84f5484111d2c2e5bc4c310b0e0fd5900b	HEAD
+d826fe84f5484111d2c2e5bc4c310b0e0fd5900b	refs/heads/main
+
+$ git branch -r
+  origin/main
+
+$ git rev-list --count origin/main
+3
+
+$ git ls-tree -r --name-only origin/main | wc -l
+59
+
+$ git rev-parse HEAD^{tree}
+f6e886b7c28d60113a35b553796eae50c5490b78
+
+$ git diff --stat HEAD origin/main
+(no output)   DIFF_EXIT=0
+
+$ git status --short
+(no output)
+
+$ git log --oneline origin/main
+d826fe8 Record ChatGPT's architecture assessment in the Phase 0 record
+56ecfc1 Record Phase 0 assessment and align governance with SAC v0.1
+a4411e3 Add system-aware assistant shell with a permission-gated action layer
+```
+
+Repository state reported by the GitHub API:
+
+```
+$ gh api repos/lochanyerru/system-augmented-companion \
+    --jq '{name:.name,private:.private,visibility:.visibility,fork:.fork,default_branch:.default_branch,size:.size}'
+{"default_branch":"main","fork":false,"name":"system-augmented-companion",
+ "private":true,"size":0,"visibility":"private"}
+
+$ gh api repos/lochanyerru/system-augmented-companion/branches --jq '.[].name'
+main
+```
+
+| Check | Result |
+| --- | --- |
+| Local HEAD vs remote `refs/heads/main` | identical — `d826fe8` |
+| Remote `HEAD` | same commit; no other ref advertised |
+| Local tree vs remote tree | identical — `git diff HEAD origin/main` empty |
+| Branches | `main` only, local and via API |
+| Commits on the remote | 3 |
+| Files in the remote tree | 59 |
+| Visibility | `private: true`, `visibility: "private"`, `fork: false` |
+| Working tree after the push | clean |
+
+Two caveats recorded rather than smoothed over. The API's `size: 0` is GitHub's
+asynchronous size calculation lagging right after repository creation; the
+identical commit SHA, the 59-file tree and the empty diff are the evidence that
+the push landed. And the push publishes the commit identity
+`lochanyerru <lochanyerru@gmail.com>` plus the three commit messages to a private
+repository; removing that identity would need the history rewrite D-012 forbids,
+so it stands as disclosed.
+
 ## What these checks prove — and what they do not
 
 They prove the tree **compiles under `tsc --noEmit`, passes 29 unit tests and

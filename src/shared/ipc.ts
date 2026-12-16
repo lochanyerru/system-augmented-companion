@@ -1,5 +1,5 @@
 import type { BatteryReading, Finding, Snapshot } from './telemetry'
-import type { ActionSpec, ApprovalToken, AuditRecord } from './actions'
+import type { ActionSpec, AuditRecord } from './actions'
 
 export const IPC = {
   telemetryGet: 'telemetry:get',
@@ -81,7 +81,7 @@ export interface AssistantApi {
   runCommand(text: string): Promise<CommandResult>
   listAudit(limit?: number): Promise<AuditRecord[]>
   listActions(): Promise<ActionSpec[]>
-  attemptAction(id: string, token?: ApprovalToken): Promise<ActionResult>
+  attemptAction(id: string): Promise<ActionResult>
   getShortcut(): Promise<ShortcutStatus>
   setShortcut(accelerator: string): Promise<ShortcutStatus>
   hide(): Promise<void>

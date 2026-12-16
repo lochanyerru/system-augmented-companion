@@ -58,7 +58,7 @@ export class Executor {
       try {
         await this.audit.append(record)
       } catch (error) {
-        return this.auditFailure(id, 'deny', 'skipped', false, detail, error)
+        return this.auditFailure(id, 'skipped', false, detail, error)
       }
       return { actionId: id, decision: 'deny', reason: detail, outcome: 'skipped', verified: false, detail }
     }
@@ -74,7 +74,7 @@ export class Executor {
       try {
         await this.audit.append(record)
       } catch (error) {
-        return this.auditFailure(action.id, decision.decision, 'skipped', false, decision.reason, error)
+        return this.auditFailure(action.id, 'skipped', false, decision.reason, error)
       }
       return {
         actionId: action.id, decision: decision.decision, reason: decision.reason,
@@ -94,7 +94,7 @@ export class Executor {
       await this.audit.append(started)
     } catch (error) {
       return this.auditFailure(
-        action.id, 'error', 'skipped', false,
+        action.id, 'skipped', false,
         'Action was not run because its start could not be recorded', error
       )
     }
@@ -135,7 +135,7 @@ export class Executor {
       await this.audit.append(completed)
     } catch (error) {
       return this.auditFailure(
-        action.id, 'allow', outcome, verified,
+        action.id, outcome, verified,
         `${detail}; action outcome exists, but its completion record could not be saved`, error
       )
     }
@@ -145,7 +145,6 @@ export class Executor {
 
   private auditFailure(
     actionId: string,
-    decision: string,
     outcome: string,
     verified: boolean,
     detail: string,

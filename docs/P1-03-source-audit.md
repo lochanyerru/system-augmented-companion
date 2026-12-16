@@ -14,6 +14,8 @@ No application source code or tests were changed as part of this audit.
 ## Findings
 
 ### F-01 — Approval tokens can be forged by the renderer
+**Implementation progress (2026-12-16):** The first-release code path has now been changed so the renderer API accepts only an action id, IPC ignores additional approval-shaped arguments, and the policy blocks every non-read action. A regression test was added at `tests/executor.test.ts` to pass a forged legacy second argument and assert the action does not run. This is an implementation change only; local typecheck, tests and build are still pending. F-01 is not considered verified until those checks pass.
+
 
 **Severity:** Blocker before any real system-changing action is introduced  
 **Evidence:** `src/main/ipc/handlers.ts` accepts a token argument from the renderer and `sanitiseToken()` only checks its shape. `src/main/safety/policy.ts` accepts an approval when the supplied action id, risk, timestamp and (for high risk) confirmation text match. The timestamp and all other token fields are supplied by the renderer.  

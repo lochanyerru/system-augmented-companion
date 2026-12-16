@@ -1,5 +1,26 @@
 # Architecture
 
+## First-release boundary
+
+The governing first-release requirements are in `docs/SAC-v1-first-release-scope.md`.
+This architecture describes the existing prototype and must be evolved to meet
+that scope without weakening its trust boundary.
+
+For the first release:
+- Windows telemetry remains local and read-only.
+- The optional cloud language model is a text-only conversational component.
+- Any model provider call stays in the trusted main process; provider credentials
+  never enter the renderer.
+- Only minimum relevant device context may be sent after the user has approved
+  a clear sharing flow.
+- Model output cannot invoke PowerShell, the executor, filesystem writes,
+  process termination, service control or Windows settings changes.
+- The model-provider interface is provider-neutral. Provider, usage budget,
+  credential storage and context-consent design must be selected before a
+  provider-specific network integration is implemented.
+- Without a configured model, the application must state its limited fallback
+  capability honestly.
+
 ## Shape
 
 One trust boundary, one vertical slice. The permission layer is the centre; the

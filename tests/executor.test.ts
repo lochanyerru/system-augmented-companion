@@ -50,3 +50,62 @@ describe('Executor first-release authorization boundary', () => {
     expect(records[0]?.outcome).toBe('skipped')
   })
 })
+
+describe('Executor action verification', () => {
+  const makeAudit = () => {
+    const records: AuditRecord[] = []
+    const audit = {
+      append: async (record: AuditRecord) => { records.push(record) }
+    } as unknown as AuditLog
+    return { audit, records }
+  }
+
+  const makeReadAction = (verify: () => Promise<boolean>): RegisteredAction => ({
+    id: 'demo.read-check',
+    title: 'Read check',
+    description: 'test read action',
+    risk: 'read',
+    preview: [],
+    undoable: false,
+    requiresAdmin: false,
+    run: async () => ({ detail: 'read completed', verify })
+  })
+
+  test('reports success only when the verification callback confirms the result', async () => {
+    const { audit, records } = makeAudit()
+    const executor = new Executor([makeReadAction(async () => true)], audit, { now: () => NOW })
+
+    const result = await executor.attempt('demo.read-check')
+
+    expect(result.outcome).toBe('executed')
+    expect(result.verified).toBe(true)
+    expect(records[0]?.verified).toBe(true)
+  })
+
+  test('reports a failed outcome when verification returns false', async () => {
+    const { audit, records } = makeAudit()
+    const executor = new Executor([makeReadAction(async () => false)], audit, { now: () => NOW })
+
+    const result = await executor.attempt('demo.read-check')
+
+    expect(result.outcome).toBe('failed')
+    expect(result.verified).toBe(false)
+    expect(result.detail).toContain('did not confirm')
+    expect(records[0]?.outcome).toBe('failed')
+  })
+
+  test('reports a failed outcome when verification throws', async () => {
+    const { audit, records } = makeAudit()
+    const executor = new Executor([
+      makeReadAction(async () => { throw new Error('verification unavailable') })
+    ], audit, { now: () => NOW })
+
+    const result = await executor.attempt('demo.read-check')
+
+    expect(result.outcome).toBe('failed')
+    expect(result.verified).toBe(false)
+    expect(result.detail).toContain('verification unavailable')
+    expect(records[0]?.outcome).toBe('failed')
+  })
+})
+

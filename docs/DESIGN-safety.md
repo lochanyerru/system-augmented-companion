@@ -18,9 +18,12 @@ Planner ──► ActionSpec[] ──► policy (pure) ──► executor ──
 3. **Policy** — `decidePolicy(spec)` is pure. In the first release it permits
    only `read` actions; every `low` or `high` action is refused.
 4. **Executor** — the only code in the app permitted to spawn a process or touch
-   state. It audits before and after, and records whether the effect was
-   verified.
-5. **Audit** — JSONL, one record per attempt, including refusals (D-008).
+   state. It must durably record an allowed attempt before running it, then append
+   a completion event with the result and verification status.
+5. **Audit** — JSONL event records. Allowed attempts have a `started` and a
+   `completed` event sharing an attempt id; refused attempts have one completed
+   event. A started event without completion means the process may have stopped
+   before the outcome was recorded (D-008).
 
 ## Decisions the policy can return
 
@@ -44,7 +47,8 @@ The IPC handler ignores additional arguments rather than forwarding them. The
 executor calls the policy without any renderer-supplied approval material.
 Consequently, a fabricated object passed as an extra renderer argument cannot
 authorise an action. Every non-read action returns `needs-approval` /
-`skipped`, is audited, and does not call its `run` function.
+`skipped`, is audited, and does not call its `run` function. If an audit write fails,
+the executor reports the logging failure rather than silently treating it as saved.
 
 The obsolete `allowLowRisk` preference is not consulted by the executor. No
 preference or renderer message can enable system-changing actions in this

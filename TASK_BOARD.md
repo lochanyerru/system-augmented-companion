@@ -51,7 +51,7 @@ read-only in this release. Each task follows Plan → Build → Test → Evaluat
 |---|---|---|---|
 | P1-01 | Record first-release scope and foundation plan | Done | `docs/SAC-v1-first-release-scope.md` |
 | P1-02 | Record optional cloud model + BYOK decision | Done | D-013; provider and budget remain undecided |
-| P1-03 | Re-audit existing source defects and create regression tests | In Progress | Static findings documented in `docs/P1-03-source-audit.md`; regression tests and fixes still pending |
+| P1-03 | Re-audit existing source defects and create regression tests | In Progress | F-01 read-only enforcement and regression test added; local validation pending. F-02–F-07 remain open. See `docs/P1-03-source-audit.md` |
 | P1-04 | Correct and verify existing read-only telemetry | Backlog | Preserve null/unavailable values; no invented zero readings |
 | P1-05 | Expand Processes overview data | Backlog | Complete process list and explainable resource readings; read-only |
 | P1-06 | Expand Performance readings | Backlog | CPU, memory, disk, network, GPU, battery; temperature only when reliable |

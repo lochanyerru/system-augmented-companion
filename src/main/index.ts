@@ -181,9 +181,7 @@ async function bootstrap(): Promise<void> {
   const dataDir = app.getPath('userData')
   const prefs = new PreferencesStore(join(dataDir, 'preferences.json'))
   const audit = new AuditLog(join(dataDir, 'audit.jsonl'))
-  const executor = new Executor(buildActions(), audit, {
-    allowLowRisk: () => prefs.get().allowLowRisk
-  })
+  const executor = new Executor(buildActions(), audit)
 
   const localSampler = new Sampler({
     cadenceMs: () => VISIBLE_CADENCE_MS,

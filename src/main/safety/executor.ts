@@ -59,7 +59,7 @@ export class Executor {
       return { actionId: id, decision: 'deny', reason: 'no such action', outcome: 'skipped', verified: false, detail: 'no such action' }
     }
 
-    const decision = decidePolicy(action, { now })
+    const decision = decidePolicy(action)
 
     if (decision.decision !== 'allow') {
       const record: AuditRecord = {

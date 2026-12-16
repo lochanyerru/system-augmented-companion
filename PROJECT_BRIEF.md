@@ -7,6 +7,8 @@ are not authorised. Phase 0 evidence lives in `docs/INVENTORY.md`,
 **Product Owner:** the user. **Team Lead / implementer:** Freebuff.
 **Product name:** not chosen (D-005). `Windows Assistant` is a placeholder.
 
+**Current scope authority:** `docs/SAC-v1-first-release-scope.md` defines the first-release product boundary and implementation sequence. This older brief and the existing source describe the prototype baseline; where they conflict with the first-release scope, the new scope document takes precedence. The wider `docs/SAC-spec-v0.1.md` remains a long-term product reference, not blanket authorisation to build every future capability.
+
 ## Vision
 
 A practical, keyboard-driven AI assistant for this Windows laptop that helps

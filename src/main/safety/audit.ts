@@ -21,14 +21,9 @@ export class AuditLog {
   ) {}
 
   async append(record: AuditRecord): Promise<void> {
-    try {
-      await mkdir(dirname(this.filePath), { recursive: true })
-      await this.rotateIfNeeded()
-      await appendFile(this.filePath, `${JSON.stringify(record)}\n`, 'utf8')
-    } catch (error) {
-      // Never let a logging failure take down the action path silently: report it.
-      console.error(`[audit] could not write ${this.filePath}: ${String(error)}`)
-    }
+    await mkdir(dirname(this.filePath), { recursive: true })
+    await this.rotateIfNeeded()
+    await appendFile(this.filePath, `${JSON.stringify(record)}\n`, 'utf8')
   }
 
   /** Newest first. Malformed lines are skipped rather than breaking the view. */

@@ -26,6 +26,10 @@ export interface PolicyDecision {
 }
 
 export interface AuditRecord {
+  /** Correlates the start and completion events for one attempt. */
+  attemptId: string
+  /** Existing logs may lack this field; new records always include it. */
+  stage: 'started' | 'completed'
   ts: string
   actionId: string
   risk: RiskLevel | 'unknown'

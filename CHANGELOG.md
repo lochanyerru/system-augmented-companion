@@ -5,6 +5,13 @@ are pre-1.0 and the product name is not final (D-005).
 
 ## [0.1.0] — unreleased
 
+### SAC first-release foundation planning
+- Established `docs/SAC-v1-first-release-scope.md` as the governing first-release scope.
+- Recorded the optional cloud language model using the user's own API key (BYOK), with local read-only system monitoring and strict separation between conversational AI and OS execution (D-013).
+- Updated the task board and contributor guidance to distinguish the first Windows release from the longer-term product vision.
+- No application source code or dependencies changed in this planning step.
+
+
 First working build: system awareness, a desktop shell, and a permission gate
 that provably refuses. It performs **no** changes to the machine.
 

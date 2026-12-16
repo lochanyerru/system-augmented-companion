@@ -18,15 +18,6 @@ export interface ActionSpec {
   requiresAdmin: boolean
 }
 
-export interface ApprovalToken {
-  /** Must equal the action id the user approved. */
-  id: string
-  risk: RiskLevel
-  issuedAt: number
-  /** High-risk actions require the user to type the action id. */
-  confirmText?: string
-}
-
 export type Decision = 'allow' | 'needs-approval' | 'deny'
 
 export interface PolicyDecision {

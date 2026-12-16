@@ -85,7 +85,7 @@ after the undo — the spec carries `undoable` for exactly that reason.
 | `demo.noop-change` | low | Performs no change; exists to exercise the gate |
 
 The demo action's only purpose is to prove the refusal path: attempting it must
-yield `needs-approval`/`skipped` and leave an audit row. Sending extra
+yield `needs-approval`/`skipped` and leave a completed audit event. Sending extra
 renderer arguments or fabricated approval-shaped data must not change that
 result.
 

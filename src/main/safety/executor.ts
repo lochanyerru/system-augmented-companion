@@ -1,4 +1,4 @@
-import type { ActionSpec, ApprovalToken, AuditRecord } from '../../shared/actions'
+import type { ActionSpec, AuditRecord } from '../../shared/actions'
 import type { ActionResult } from '../../shared/ipc'
 import type { AuditLog } from './audit'
 import { decidePolicy } from './policy'
@@ -22,7 +22,6 @@ export interface RegisteredAction extends ActionSpec {
 }
 
 export interface ExecutorOptions {
-  allowLowRisk?: () => boolean
   now?: () => number
 }
 
@@ -41,7 +40,7 @@ export class Executor {
     return this.actions.find((action) => action.id === id)
   }
 
-  async attempt(id: string, token?: ApprovalToken): Promise<ActionResult> {
+  async attempt(id: string): Promise<ActionResult> {
     const now = this.options.now?.() ?? Date.now()
     const action = this.find(id)
 
@@ -60,11 +59,7 @@ export class Executor {
       return { actionId: id, decision: 'deny', reason: 'no such action', outcome: 'skipped', verified: false, detail: 'no such action' }
     }
 
-    const decision = decidePolicy(action, {
-      approval: token ?? null,
-      now,
-      allowLowRisk: this.options.allowLowRisk?.() ?? false
-    })
+    const decision = decidePolicy(action, { now })
 
     if (decision.decision !== 'allow') {
       const record: AuditRecord = {

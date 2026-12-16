@@ -4,6 +4,8 @@ A local desktop assistant for Windows 11. It watches the machine, explains what
 it finds in plain English, and puts every action behind a permission gate. This
 build **changes nothing** on your PC.
 
+> **Project status:** This README describes the existing Windows prototype, not the completed SAC first release. The governing first-release scope and implementation plan are in [docs/SAC-v1-first-release-scope.md](docs/SAC-v1-first-release-scope.md). The agreed design includes an optional cloud language model using the user's own API key; that integration has not yet been implemented in this prototype.
+
 Everything runs on your computer: no network calls, no accounts, no telemetry
 (D-002).
 

@@ -1,6 +1,5 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
 import { IPC } from '../shared/ipc'
-import type { ApprovalToken } from '../shared/actions'
 import type { AssistantApi, TelemetryPayload } from '../shared/ipc'
 
 /**
@@ -23,7 +22,7 @@ const api: AssistantApi = {
   runCommand: (text: string) => ipcRenderer.invoke(IPC.commandRun, text),
   listAudit: (limit?: number) => ipcRenderer.invoke(IPC.auditList, limit),
   listActions: () => ipcRenderer.invoke(IPC.actionsList),
-  attemptAction: (id: string, token?: ApprovalToken) => ipcRenderer.invoke(IPC.actionAttempt, id, token),
+  attemptAction: (id: string) => ipcRenderer.invoke(IPC.actionAttempt, id),
   getShortcut: () => ipcRenderer.invoke(IPC.shortcutGet),
   setShortcut: (accelerator: string) => ipcRenderer.invoke(IPC.shortcutSet, accelerator),
   hide: () => ipcRenderer.invoke(IPC.hide),

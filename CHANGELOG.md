@@ -5,6 +5,11 @@ are pre-1.0 and the product name is not final (D-005).
 
 ## [0.1.0] — unreleased
 
+### P1-03 — source audit
+- Inspected the existing telemetry mapping, policy gate, executor, audit log, IPC validation and tests.
+- Documented approval-token forgery, missing-value-to-zero mappings, startup JSON key-casing mismatch, missing verification enforcement and swallowed audit-write failures in `docs/P1-03-source-audit.md`.
+- Static inspection only: application runtime, Bun tests and production build were not run. No source fix is claimed.
+
 ### SAC first-release foundation planning
 - Established `docs/SAC-v1-first-release-scope.md` as the governing first-release scope.
 - Recorded the optional cloud language model using the user's own API key (BYOK), with local read-only system monitoring and strict separation between conversational AI and OS execution (D-013).

@@ -41,6 +41,30 @@ _None._
 | T-071 | Package/sign decision | — | D-010 says unpackaged for now |
 | T-072 | Default chord `Ctrl+Alt+Space` is already owned by another app on the dev machine | M2 | Windows returned `registered=false`; the UI says so and Settings can rebind |
 
+## SAC first-release implementation — Phase 1
+
+The governing scope is `docs/SAC-v1-first-release-scope.md`. This sequence
+builds the first Windows release incrementally. All system capabilities remain
+read-only in this release. Each task follows Plan → Build → Test → Evaluate.
+
+| Id | Task | State | Notes |
+|---|---|---|---|
+| P1-01 | Record first-release scope and foundation plan | Done | `docs/SAC-v1-first-release-scope.md` |
+| P1-02 | Record optional cloud model + BYOK decision | Done | D-013; provider and budget remain undecided |
+| P1-03 | Re-audit existing source defects and create regression tests | Backlog | Start with startup field casing, missing-value handling, approval-token trust boundary and audit failure handling |
+| P1-04 | Correct and verify existing read-only telemetry | Backlog | Preserve null/unavailable values; no invented zero readings |
+| P1-05 | Expand Processes overview data | Backlog | Complete process list and explainable resource readings; read-only |
+| P1-06 | Expand Performance readings | Backlog | CPU, memory, disk, network, GPU, battery; temperature only when reliable |
+| P1-07 | Complete Startup Apps information | Backlog | Publisher/impact only where reliably available; explain recommendations; no toggles |
+| P1-08 | Design and implement App History | Backlog | Resource history first; active usage tracking requires separate explicit privacy design |
+| P1-09 | Implement read-only Users overview | Backlog | Signed-in sessions; distinguish sessions from registered accounts |
+| P1-10 | Implement read-only Services overview | Backlog | Status, purpose and dependencies; no service control |
+| P1-11 | Build first-release chatbot interface and default robot presence | Backlog | No proactive conversation initiation or personality controls |
+| P1-12 | Define provider-neutral model interface and local fallback behaviour | Backlog | No provider-specific network request until provider, budget and privacy flow are approved |
+| P1-13 | Choose model provider, usage budget, secure credential storage and context-consent design | Blocked | Product Owner decision required before provider integration |
+| P1-14 | Integrate optional BYOK model safely | Blocked | After P1-12 and P1-13; model has no system-action capability |
+| P1-15 | First-release evaluation and acceptance | Backlog | Privacy, correctness, resource cost, six overview areas and refusal of system-changing actions |
+
 ## Phase 0 — Assessment and governance alignment (documentation only)
 
 | Id | Task | State | Evidence |

@@ -45,11 +45,11 @@ describe('first-release read-only policy', () => {
 
   test('renderer-shaped approval fields cannot alter policy', () => {
     const forgedContext = {
-      now: NOW,
+      now: 1_700_000_000_000,
       approval: {
         id: 'demo.noop-change',
         risk: 'low',
-        issuedAt: NOW,
+        issuedAt: 1_700_000_000_000,
         confirmText: 'demo.noop-change'
       },
       allowLowRisk: true

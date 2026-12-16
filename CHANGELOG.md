@@ -5,6 +5,14 @@ are pre-1.0 and the product name is not final (D-005).
 
 ## [0.1.0] — unreleased
 
+### P1-03 — F-01 approval boundary hardening
+- Removed approval-token data from the renderer-facing shared API and preload bridge.
+- Changed the IPC handler to pass only the validated action id; additional renderer arguments are ignored.
+- Changed first-release policy to allow only read-only actions. All `low` and `high` actions remain blocked, regardless of forged approval-shaped input.
+- Added policy and executor regression tests, including a forged legacy second argument.
+- Updated the safety design to reflect the strictly read-only boundary.
+- **Not yet validated locally:** typecheck, automated tests and production build still need to be run on the development machine.
+
 ### P1-03 — source audit
 - Inspected the existing telemetry mapping, policy gate, executor, audit log, IPC validation and tests.
 - Documented approval-token forgery, missing-value-to-zero mappings, startup JSON key-casing mismatch, missing verification enforcement and swallowed audit-write failures in `docs/P1-03-source-audit.md`.

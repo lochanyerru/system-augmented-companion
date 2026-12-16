@@ -1,5 +1,5 @@
 import { ipcMain } from 'electron'
-import type { ActionSpec, ApprovalToken, AuditRecord } from '../../shared/actions'
+import type { ActionSpec, AuditRecord } from '../../shared/actions'
 import { IPC } from '../../shared/ipc'
 import type {
   ActionResult,
@@ -24,7 +24,7 @@ export interface HandlerDeps {
   runCommand: (text: string) => Promise<CommandResult>
   listAudit: (limit: number) => Promise<AuditRecord[]>
   listActions: () => ActionSpec[]
-  attemptAction: (id: string, token?: ApprovalToken) => Promise<ActionResult>
+  attemptAction: (id: string) => Promise<ActionResult>
   getShortcut: () => ShortcutStatus
   setShortcut: (accelerator: string) => ShortcutStatus
   hide: () => void
@@ -43,7 +43,7 @@ export function registerIpcHandlers(deps: HandlerDeps): void {
     return deps.listAudit(safeLimit)
   })
   ipcMain.handle(IPC.actionsList, () => deps.listActions())
-  ipcMain.handle(IPC.actionAttempt, (_event, id: unknown, token: unknown) => {
+  ipcMain.handle(IPC.actionAttempt, (_event, id: unknown) => {
     if (typeof id !== 'string' || id.length === 0 || id.length > 100) {
       return {
         actionId: typeof id === 'string' ? id : '(invalid)',
@@ -54,7 +54,7 @@ export function registerIpcHandlers(deps: HandlerDeps): void {
         detail: 'malformed action id'
       }
     }
-    return deps.attemptAction(id, sanitiseToken(token))
+    return deps.attemptAction(id)
   })
   ipcMain.handle(IPC.commandRun, (_event, text: unknown) => {
     if (typeof text !== 'string') {
@@ -71,17 +71,4 @@ export function registerIpcHandlers(deps: HandlerDeps): void {
   })
   ipcMain.handle(IPC.hide, () => deps.hide())
   ipcMain.handle(IPC.appInfo, () => deps.appInfo())
-}
-
-function sanitiseToken(value: unknown): ApprovalToken | undefined {
-  if (typeof value !== 'object' || value === null) return undefined
-  const raw = value as Record<string, unknown>
-  const id = typeof raw.id === 'string' ? raw.id : ''
-  const risk = raw.risk
-  const issuedAt = typeof raw.issuedAt === 'number' ? raw.issuedAt : Number.NaN
-  if (!id) return undefined
-  if (risk !== 'read' && risk !== 'low' && risk !== 'high') return undefined
-  if (!Number.isFinite(issuedAt)) return undefined
-  const confirmText = typeof raw.confirmText === 'string' ? raw.confirmText : undefined
-  return { id, risk, issuedAt, confirmText }
 }

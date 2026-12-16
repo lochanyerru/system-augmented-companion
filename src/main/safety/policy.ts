@@ -10,13 +10,9 @@ import type { ActionSpec, PolicyDecision } from '../../shared/actions'
  * confirmation mechanism before enabling any state-changing action.
  */
 
-export interface PolicyContext {
-  now: number
-}
-
 const RISK_LEVELS: ReadonlySet<string> = new Set(['read', 'low', 'high'])
 
-export function decidePolicy(spec: ActionSpec | null | undefined, _ctx: PolicyContext): PolicyDecision {
+export function decidePolicy(spec: ActionSpec | null | undefined): PolicyDecision {
   if (!spec || !spec.id) {
     return { decision: 'deny', reason: 'unknown action: nothing was executed' }
   }

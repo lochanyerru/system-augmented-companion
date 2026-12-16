@@ -15,8 +15,8 @@ Planner ──► ActionSpec[] ──► policy (pure) ──► executor ──
    ids; it has no reference to the executor and cannot run anything.
 2. **ActionSpec** — id, title, description, `risk` (`read` | `low` | `high`),
    a preview of exactly what will change, and whether it is undoable.
-3. **Policy** — `decidePolicy(spec, ctx)` is pure: no I/O, no clock reads beyond
-   the `now` passed in. Same inputs, same decision.
+3. **Policy** — `decidePolicy(spec)` is pure. In the first release it permits
+   only `read` actions; every `low` or `high` action is refused.
 4. **Executor** — the only code in the app permitted to spawn a process or touch
    state. It audits before and after, and records whether the effect was
    verified.
@@ -26,29 +26,36 @@ Planner ──► ActionSpec[] ──► policy (pure) ──► executor ──
 
 | Decision | Meaning |
 | --- | --- |
-| `allow` | Read-only, or an action you approved with a valid token |
-| `needs-approval` | A `low` or `high` action without approval |
-| `deny` | Unknown action, unknown risk level, mismatched or expired token |
+| `allow` | A known read-only action |
+| `needs-approval` | A `low` or `high` action, which is unavailable in this release |
+| `deny` | Unknown action or unrecognised risk level |
 
 Default deny. An action whose risk level is not in the known set is denied rather
 than assumed safe, and a missing or malformed spec is denied.
 
-## Approval tokens
+## First-release authorisation boundary
 
-An approval is bound to **one** action id **and** the risk level it was granted
-for, and expires 120 s after issue. A token for `demo.noop-change` cannot be
-replayed on another action, and a token issued for a `low` action cannot be
-lifted to cover a `high` one. Tokens dated in the future are rejected alongside
-expired ones so a clock change cannot create a permanent grant.
+This release is strictly read-only. There is no approval route for `low` or
+`high` actions, and the renderer-facing API accepts only an action id. It does
+not accept an approval token, timestamp, risk assertion or typed-confirmation
+field.
 
-`high` risk requires the user to type the action id as `confirmText` on top of
-approval.
+The IPC handler ignores additional arguments rather than forwarding them. The
+executor calls the policy without any renderer-supplied approval material.
+Consequently, a fabricated object passed as an extra renderer argument cannot
+authorise an action. Every non-read action returns `needs-approval` /
+`skipped`, is audited, and does not call its `run` function.
 
-## Preferences
+The obsolete `allowLowRisk` preference is not consulted by the executor. No
+preference or renderer message can enable system-changing actions in this
+release.
 
-`allowLowRisk` exists in the store but is **forced false** and is not exposed as
-a toggle in v1. `high` risk can never be allowed by preference — only by a fresh
-typed approval.
+A future action-capable update must design and implement a main-process-owned
+confirmation flow before any non-read action can be enabled. The trusted main
+process must create the approval after the user reviews the exact action and
+preview; the grant must be bound to the approved operation and must not be a
+plain object minted by the renderer. That future mechanism is not implemented
+by this release.
 
 ## Never auto-elevate (D-006)
 
@@ -73,8 +80,10 @@ after the undo — the spec carries `undoable` for exactly that reason.
 | `read.startup-list` | read | Lists startup entries; changes nothing |
 | `demo.noop-change` | low | Performs no change; exists to exercise the gate |
 
-The demo action's only purpose is to prove the refusal path: attempting it
-without approval must yield `needs-approval`/`skipped` and leave an audit row.
+The demo action's only purpose is to prove the refusal path: attempting it must
+yield `needs-approval`/`skipped` and leave an audit row. Sending extra
+renderer arguments or fabricated approval-shaped data must not change that
+result.
 
 ## Audit content limits
 

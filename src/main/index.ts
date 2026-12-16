@@ -1,7 +1,6 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { BrowserWindow, Menu, Tray, app, nativeImage } from 'electron'
-import type { ApprovalToken } from '../shared/actions'
 import { IPC } from '../shared/ipc'
 import type { AppInfo, ShortcutStatus, TelemetryPayload } from '../shared/ipc'
 import { cachedBatteryHealth, refreshBatteryHealth } from './battery/report'
@@ -237,7 +236,7 @@ async function bootstrap(): Promise<void> {
       }),
     listAudit: (limit) => audit.read(limit),
     listActions: () => executor.list(),
-    attemptAction: (id: string, token?: ApprovalToken) => executor.attempt(id, token),
+    attemptAction: (id: string) => executor.attempt(id),
     getShortcut: () => getShortcutStatus(),
     setShortcut: (accelerator: string) => applyShortcut(accelerator),
     hide: () => mainWindow?.hide(),

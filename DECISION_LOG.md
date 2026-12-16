@@ -28,7 +28,7 @@ attack surface, which is why the preload surface is small and fixed.
 
 ## D-002 — Local only: no network calls, no telemetry, no accounts
 
-**Status:** accepted (M1)
+**Status:** accepted historically; network restriction partially superseded by D-013. No analytics, telemetry upload, account sync, advertising or unrelated network calls remain permitted.
 
 **Context.** The assistant reads machine state, which is personal.
 
@@ -55,9 +55,7 @@ nothing is published. Credentials are never involved.
 
 ## D-004 — No LLM in v1; the planner seam is explicit and null
 
-**Status:** accepted (M1) — **REOPENED FOR REVIEW** under SAC v0.1 (Phase 0, D-011). Not reversed:
-this decision stands until a later, approved phase replaces it in writing. The text
-below is unchanged.
+**Status:** superseded by D-013 for the first-release model strategy. The original reasoning remains as historical context.
 
 **Context.** The handover describes plain-English explanations. A language model
 would help with arbitrary questions, but it also introduces cost, latency, a
@@ -215,3 +213,26 @@ unchanged.
 which D-003 deliberately withheld. The residual risk is that commit metadata — the
 author email — becomes visible to anyone with repository access. That is recorded
 in `docs/PHASE0-SECURITY.md` rather than silently removed by rewriting history.
+
+
+---
+
+## D-013 — Optional cloud language model using BYOK; system awareness remains local
+
+**Status:** accepted by the Product Owner in conversation on 2026-12-16. Provider, model and usage budget remain open.
+
+**Context.** D-002 and D-004 described an entirely offline, deterministic assistant. The Product Owner has now agreed that SAC's first release should support an optional cloud language model using the user's own API key (BYOK — Bring Your Own Key), while system monitoring remains local. This is an architectural direction, not approval to send device data automatically or to give a model control over Windows.
+
+**Decision.**
+- SAC may make network requests only to a provider explicitly configured by the user for language-model responses.
+- The application must not bundle a shared developer API key. Provider credentials belong to the user and must be stored using an OS-backed secure credential facility, never in renderer/browser storage, source files, Git history or logs.
+- Model-provider integration must be provider-neutral at the application boundary. A concrete provider and model are not selected yet.
+- Device telemetry is collected locally. Only minimum relevant context may be sent to a cloud model after a clear, approved user-consent flow explains what will be shared.
+- No analytics, telemetry upload, advertising, account synchronization or unrelated network access is permitted.
+- The language model is text-only in the first release. It cannot execute commands, access PowerShell, read/write arbitrary files, invoke the executor, or change system settings.
+- Local language-model support is a separate future update, not part of the first release.
+- No provider integration or credential-storage implementation begins until the provider, usage-budget approach and credential/consent design have been reviewed and approved.
+
+**Consequences.** SAC gains natural conversational ability without making system readings or system control dependent on the model. The user bears provider usage costs under BYOK. Cloud requests introduce privacy, availability, latency and cost considerations that must be visible and controllable. Without a configured provider, SAC must clearly explain its limited fallback behaviour rather than pretend that deterministic commands provide unrestricted conversation.
+
+**Supersedes.** D-002's blanket no-network/no-cloud-model restriction is narrowed only by the explicitly configured model-provider request described above. D-004's no-language-model decision is superseded for the first-release strategy. All other restrictions and safety guarantees remain in force.

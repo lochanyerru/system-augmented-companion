@@ -55,6 +55,43 @@ describe('Executor first-release authorization boundary', () => {
   })
 })
 
+describe('Executor action verification', () => {
+  test('reports success when the verification callback confirms the result', async () => {
+    const { audit, records } = makeAudit()
+    const action = readAction(async () => ({ detail: 'read completed', verify: async () => true }))
+    const executor = new Executor([action], audit, { now: () => NOW, createAttemptId: () => 'verify-true' })
+    const result = await executor.attempt(action.id)
+    expect(result.outcome).toBe('executed')
+    expect(result.verified).toBe(true)
+    expect(records[1]?.verified).toBe(true)
+  })
+
+  test('reports failure when verification returns false', async () => {
+    const { audit, records } = makeAudit()
+    const action = readAction(async () => ({ detail: 'read completed', verify: async () => false }))
+    const executor = new Executor([action], audit, { now: () => NOW, createAttemptId: () => 'verify-false' })
+    const result = await executor.attempt(action.id)
+    expect(result.outcome).toBe('failed')
+    expect(result.verified).toBe(false)
+    expect(result.detail).toContain('did not confirm')
+    expect(records[1]?.outcome).toBe('failed')
+  })
+
+  test('reports failure when verification throws', async () => {
+    const { audit, records } = makeAudit()
+    const action = readAction(async () => ({
+      detail: 'read completed',
+      verify: async () => { throw new Error('verification unavailable') }
+    }))
+    const executor = new Executor([action], audit, { now: () => NOW, createAttemptId: () => 'verify-throws' })
+    const result = await executor.attempt(action.id)
+    expect(result.outcome).toBe('failed')
+    expect(result.verified).toBe(false)
+    expect(result.detail).toContain('verification unavailable')
+    expect(records[1]?.outcome).toBe('failed')
+  })
+})
+
 describe('Executor audit and execution ordering', () => {
   test('writes started before running and completed after running', async () => {
     const order: string[] = []

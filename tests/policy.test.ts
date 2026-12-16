@@ -16,8 +16,21 @@ function action(overrides: Partial<ActionSpec> = {}): ActionSpec {
 }
 
 describe('first-release read-only policy', () => {
-  test('read-only actions are allowed without an approval', () => {
-    expect(decidePolicy(action({ risk: 'read' })).decision).toBe('allow')
+  test('the explicitly allowlisted read-only action is allowed', () => {
+    const decision = decidePolicy(action({ id: 'read.startup-list', risk: 'read' }))
+    expect(decision.decision).toBe('allow')
+  })
+
+  test('an unlisted action is denied even when labelled read-only', () => {
+    const decision = decidePolicy(action({ id: 'read.unregistered', risk: 'read' }))
+    expect(decision.decision).toBe('deny')
+    expect(decision.reason).toContain('not enabled')
+  })
+
+  test('the allowlist does not override the read-only risk policy', () => {
+    const decision = decidePolicy(action({ id: 'read.startup-list', risk: 'low' }))
+    expect(decision.decision).toBe('needs-approval')
+    expect(decision.reason).toContain('read-only release')
   })
 
   test('unknown actions are denied', () => {

@@ -1,8 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import type { ActionSpec } from '../src/shared/actions'
-import { decidePolicy, type PolicyContext } from '../src/main/safety/policy'
-
-const NOW = 1_700_000_000_000
+import { decidePolicy } from '../src/main/safety/policy'
 
 function action(overrides: Partial<ActionSpec> = {}): ActionSpec {
   return {
@@ -19,28 +17,28 @@ function action(overrides: Partial<ActionSpec> = {}): ActionSpec {
 
 describe('first-release read-only policy', () => {
   test('read-only actions are allowed without an approval', () => {
-    expect(decidePolicy(action({ risk: 'read' }), { now: NOW }).decision).toBe('allow')
+    expect(decidePolicy(action({ risk: 'read' })).decision).toBe('allow')
   })
 
   test('unknown actions are denied', () => {
-    expect(decidePolicy(null, { now: NOW }).decision).toBe('deny')
-    expect(decidePolicy(undefined, { now: NOW }).decision).toBe('deny')
+    expect(decidePolicy(null).decision).toBe('deny')
+    expect(decidePolicy(undefined).decision).toBe('deny')
   })
 
   test('unrecognised risk levels are denied rather than assumed safe', () => {
     const bogus = { ...action(), risk: 'whatever' } as unknown as ActionSpec
-    expect(decidePolicy(bogus, { now: NOW }).decision).toBe('deny')
+    expect(decidePolicy(bogus).decision).toBe('deny')
   })
 
   test('low-risk actions remain blocked in the read-only release', () => {
-    const decision = decidePolicy(action(), { now: NOW })
+    const decision = decidePolicy(action())
     expect(decision.decision).toBe('needs-approval')
     expect(decision.reason).toContain('read-only release')
     expect(decision.reason).toContain('no changes were made')
   })
 
   test('high-risk actions remain blocked in the read-only release', () => {
-    const decision = decidePolicy(action({ risk: 'high' }), { now: NOW })
+    const decision = decidePolicy(action({ risk: 'high' }))
     expect(decision.decision).toBe('needs-approval')
     expect(decision.reason).toContain('read-only release')
   })
@@ -55,9 +53,13 @@ describe('first-release read-only policy', () => {
         confirmText: 'demo.noop-change'
       },
       allowLowRisk: true
-    } as unknown as PolicyContext
+    }
 
-    const decision = decidePolicy(action(), forgedContext)
+    const callWithUntrustedExtraArgument = decidePolicy as unknown as (
+      spec: ActionSpec,
+      extra: unknown
+    ) => { decision: string }
+    const decision = callWithUntrustedExtraArgument(action(), forgedContext)
     expect(decision.decision).toBe('needs-approval')
   })
 })

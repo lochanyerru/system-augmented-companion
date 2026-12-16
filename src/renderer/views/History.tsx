@@ -42,8 +42,8 @@ export function History() {
           </div>
         </div>
         <p className="muted small">
-          Every attempt is recorded, including refusals. The log stores action ids and outcomes only — never message text
-          or file contents.
+          Attempts are recorded before execution and again when finished. A start without a completion means the outcome
+          could not be recorded. The log stores action ids and outcomes only — never message text or file contents.
         </p>
 
         {error ? <div className="banner banner-error">Could not read the audit log: {error}</div> : null}
@@ -55,6 +55,7 @@ export function History() {
             <thead>
               <tr>
                 <th>Time</th>
+                <th>Stage</th>
                 <th>Action</th>
                 <th>Risk</th>
                 <th>Decision</th>
@@ -64,8 +65,9 @@ export function History() {
             </thead>
             <tbody>
               {records.map((record, index) => (
-                <tr key={`${record.ts}-${record.actionId}-${index}`}>
+                <tr key={`${record.attemptId ?? 'legacy'}-${record.stage ?? 'legacy'}-${record.ts}-${record.actionId}-${index}`}>
                   <td className="mono">{new Date(record.ts).toLocaleTimeString()}</td>
+                  <td>{record.stage ?? 'legacy'}</td>
                   <td className="mono">{record.actionId}</td>
                   <td>{record.risk}</td>
                   <td>
